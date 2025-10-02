@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HouseBet — Sua Casa de Apostas</title>
+    <meta name="description"
+        content="Seja dono da sua própria plataforma de apostas online com HouseBet — plataforma personalizada, segura e pronta para operar." />
+    <style>
+        :root {
+            --bg: #0b0b10;
+            --card: #0f1724;
+            --muted: #9aa3b2;
+            --accent: #8b5cf6;
+            --accent-2: #7c3aed;
+            --glass: rgba(255, 255, 255, 0.03);
+            --white: #ffffff;
+            --rounded: 12px;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #05050a 0%, #0b0b10 100%);
+            color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.18);
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 18px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 36px;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin: 0 0 12px;
+            line-height: 1.05
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 18px
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 0;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.18);
+            font-weight: 600;
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--white)
+        }
+
+        .hero-card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.7)
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            margin-top: 18px
+        }
+
+        .stat {
+            flex: 1;
+            background: var(--glass);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 42px 0
+        }
+
+        .feature {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            padding: 20px;
+            border-radius: 12px
+        }
+
+        .card-title {
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: start
+        }
+
+        section {
+            margin-top: 36px
+        }
+
+        .panel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .panel-item {
+            background: var(--card);
+            padding: 14px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        footer {
+            margin-top: 64px;
+            padding: 34px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .faq {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px
+        }
+
+        .faq-item {
+            background: var(--glass);
+            padding: 16px;
+            border-radius: 10px
+        }
+
+        /* responsive */
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 24px 0
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .two-col {
+                grid-template-columns: 1fr
+            }
+
+            .faq {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (max-width:520px) {
+            .features {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">HB</div>
+                <div>
+                    <div style="font-weight:700">HouseBet</div>
+                    <div style="font-size:13px;color:var(--muted)">Seu gateway de apostas</div>
+                </div>
+            </div>
+            <nav aria-label="main navigation">
+                <a href="#produtos">Produtos</a>
+                <a href="#painel">Painel</a>
+                <a href="#como-funciona">Como Funciona</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div>
+                <h1>Seja dono da sua própria plataforma de apostas online</h1>
+                <p class="subtitle">
+                    Transforme sua ideia em um negócio altamente lucrativo com a HouseBet — a solução completa para quem
+                    quer lançar uma casa de apostas personalizada, segura e pronta para crescer.
+                </p>
+
+                <div class="cta-row">
+                    <button class="btn">Solicitar Demonstração</button>
+                    <button class="btn ghost">Fale com Especialistas</button>
+                </div>
+
+                <div class="hero-card" style="margin-top:20px">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <strong>Maximize seus lucros</strong>
+                            <div style="color:var(--muted);font-size:14px">Controle total das probabilidades e da
+                                operação</div>
+                        </div>
+                        <div style="text-align:right;color:var(--muted);font-size:13px">Plataforma pronta em <strong>3
+                                dias</strong></div>
+                    </div>
+
+                    <div class="stats" style="margin-top:12px">
+                        <div class="stat">
+                            <div style="font-weight:700">Checkout</div>
+                            <div style="color:var(--muted);font-size:14px">Otimizado para conversão</div>
+                        </div>
+                        <div class="stat">
+                            <div style="font-weight:700">Afiliados</div>
+                            <div style="color:var(--muted);font-size:14px">Sistema integrado</div>
+                        </div>
+                        <div class="stat">
+                            <div style="font-weight:700">Segurança</div>
+                            <div style="color:var(--muted);font-size:14px">Prevenção de fraudes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="color:var(--muted);margin-top:18px;font-size:14px">
+                    Tenha flexibilidade total para ajustar resultados, margens e personalizar a identidade visual com
+                    seu domínio e logo.
+                </p>
+            </div>
+
+            <div>
+                <!-- Troque a imagem por: hero-ref.png -->
+                <div
+                    style="background:linear-gradient(180deg, rgba(124,58,237,0.12), transparent);padding:16px;border-radius:14px">
+                    <img src="hero-ref.png" alt="Referência visual"
+                        style="width:100%;border-radius:10px;display:block" />
+                </div>
+                <p style="color:var(--muted);font-size:13px;margin-top:12px">Imagem de referência — ajuste conforme sua
+                    identidade visual.</p>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="produtos">
+            <div style="display:flex;justify-content:space-between;align-items:end">
+                <h2 style="margin:0">Tudo o que você precisa para lucrar</h2>
+                <div style="color:var(--muted);font-size:13px">Plataforma personalizável e escalável</div>
+            </div>
+
+            <div class="features" style="margin-top:18px">
+                <div class="feature">
+                    <div class="card-title">Painel Administrativo Completo</div>
+                    <div style="color:var(--muted)">Visão detalhada de apostas, lucros, transações e conversões em tempo
+                        real.</div>
+                </div>
+
+                <div class="feature">
+                    <div class="card-title">Gestão de Jogos & Apostas</div>
+                    <div style="color:var(--muted)">Ative, pause ou bloqueie jogos; controle odds e mercados com
+                        facilidade.</div>
+                </div>
+
+                <div class="feature">
+                    <div class="card-title">Controle Financeiro</div>
+                    <div style="color:var(--muted)">Depósitos, saques, comissões e filtros por método de pagamento ou
+                        jogador.</div>
+                </div>
+
+                <div class="feature">
+                    <div class="card-title">Administração de Jogadores</div>
+                    <div style="color:var(--muted)">Monitore comportamento, histórico e defina regras e permissões.
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="card-title">Prevenção de Fraudes</div>
+                    <div style="color:var(--muted)">Ferramentas para bloquear contas suspeitas e detectar padrões de
+                        risco.</div>
+                </div>
+
+                <div class="feature">
+                    <div class="card-title">Relatórios Detalhados</div>
+                    <div style="color:var(--muted)">Faturamento bruto, margem líquida, taxas e relatórios
+                        personalizáveis.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO COLUMNS -->
+        <section id="painel">
+            <div class="two-col">
+                <div>
+                    <h3>Painel de Controle</h3>
+                    <p class="subtitle">Personalize odds, configure saques (automáticos ou manuais) e gerencie afiliados
+                        e influenciadores.</p>
+
+                    <div class="panel-list" style="margin-top:14px">
+                        <div class="panel-item">
+                            <div>Usuários e Permissões</div>
+                            <div style="color:var(--muted);font-size:13px">Controle de acessos</div>
+                        </div>
+                        <div class="panel-item">
+                            <div>Gestão de Jogos</div>
+                            <div style="color:var(--muted);font-size:13px">Ativar / Pausar</div>
+                        </div>
+                        <div class="panel-item">
+                            <div>Relatórios</div>
+                            <div style="color:var(--muted);font-size:13px">Exportar dados</div>
+                        </div>
+                        <div class="panel-item">
+                            <div>Prevenção de Fraudes</div>
+                            <div style="color:var(--muted);font-size:13px">Alertas e bloqueios</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Integrações</h3>
+                    <p class="subtitle">Pix, Cartões, Carteiras digitais, Pixel de rastreamento e gateways. Integração
+                        simples com parceiros nacionais e internacionais.</p>
+
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+                        <div style="background:var(--glass);padding:10px;border-radius:8px;font-size:13px">Pix</div>
+                        <div style="background:var(--glass);padding:10px;border-radius:8px;font-size:13px">Cartões</div>
+                        <div style="background:var(--glass);padding:10px;border-radius:8px;font-size:13px">Gateways
+                        </div>
+                        <div style="background:var(--glass);padding:10px;border-radius:8px;font-size:13px">Pixels</div>
+                        <div style="background:var(--glass);padding:10px;border-radius:8px;font-size:13px">API</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMERCIAL / PROCESSO -->
+        <section id="como-funciona">
+            <h3>Sua Casa de Apostas Pronta em 3 Dias</h3>
+            <p class="subtitle">Processo objetivo para você operar rapidamente</p>
+
+            <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+                <div style="flex:1;min-width:220px;background:var(--card);padding:16px;border-radius:12px">
+                    <div style="font-weight:700">PASSO 1</div>
+                    <div style="color:var(--muted);margin-top:6px">Consulta e contratação — receba orçamento
+                        personalizado e feche o contrato.</div>
+                </div>
+
+                <div style="flex:1;min-width:220px;background:var(--card);padding:16px;border-radius:12px">
+                    <div style="font-weight:700">PASSO 2</div>
+                    <div style="color:var(--muted);margin-top:6px">Escolha do domínio, logo e cores. Nossa equipe
+                        instala e configura tudo.</div>
+                </div>
+
+                <div style="flex:1;min-width:220px;background:var(--card);padding:16px;border-radius:12px">
+                    <div style="font-weight:700">PASSO 3</div>
+                    <div style="color:var(--muted);margin-top:6px">Acesso ao painel administrativo e plataforma pronta
+                        para operar.</div>
+                </div>
+            </div>
+
+            <p style="color:var(--muted);margin-top:12px">Zero taxas e mensalidade além do combinado. Você recebe o
+                código-fonte e controle total da operação.</p>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h3>Perguntas Frequentes</h3>
+            <div class="faq" style="margin-top:12px">
+                <div class="faq-item">
+                    <strong>1. O que é a HouseBet?</strong>
+                    <p style="color:var(--muted);margin-top:8px">Uma solução completa para criar plataformas de apostas
+                        e cassinos online personalizadas e prontas para operar.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>2. Em quanto tempo minha plataforma fica pronta?</strong>
+                    <p style="color:var(--muted);margin-top:8px">Prazo médio de 3 a 7 dias úteis, dependendo da
+                        personalização.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>3. Posso usar meu nome e logo?</strong>
+                    <p style="color:var(--muted);margin-top:8px">Sim — a plataforma é 100% personalizada com sua marca,
+                        domínio e identidade visual.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>4. Quais formas de pagamento?</strong>
+                    <p style="color:var(--muted);margin-top:8px">Pix, cartões e carteiras digitais. Integrações com
+                        gateways confiáveis.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>5. Preciso ter conhecimento técnico?</strong>
+                    <p style="color:var(--muted);margin-top:8px">Não — o painel é simples e intuitivo. Oferecemos
+                        suporte técnico contínuo.</p>
+                </div>
+                <div class="faq-item">
+                    <strong>6. Posso controlar probabilidades e saques?</strong>
+                    <p style="color:var(--muted);margin-top:8px">Sim — ajuste odds, margens e autorize saques
+                        manualmente quando desejar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA final -->
+        <section
+            style="margin-top:30px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div>
+                    <h3 style="margin:0">Deixe a tecnologia com a HouseBet e foque nos seus lucros</h3>
+                    <p style="color:var(--muted);margin-top:8px">Solicite uma demonstração agora mesmo — nosso time está
+                        pronto para mostrar como começar.</p>
+                </div>
+                <div style="display:flex;gap:10px">
+                    <button class="btn">Solicitar Demonstração</button>
+                    <button class="btn ghost">Contato</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div style="margin-top:18px">© <strong>HouseBet</strong> — Plataforma de apostas. Todos os direitos
+                reservados.</div>
+            <div style="color:var(--muted);margin-top:6px">Aviso: operação de jogos de azar exige conformidade legal.
+                Consulte regras locais e obtenha licenças necessárias antes de operar.</div>
+        </footer>
+
+    </div>
+</body>
+
+</html>
